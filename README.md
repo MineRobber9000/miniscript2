@@ -20,6 +20,10 @@ tools/build.sh all        # Build everything (C#, transpile, C++)
 tools/build.sh test       # Run smoke tests
 ```
 
+For the Cosmopolitan build specifically, use CMake with the provided `cosmopolitan-toolchain.cmake` toolchain (expects [cosmocc][] on PATH).
+
+[cosmocc]: https://cosmo.zip/pub/cosmocc/ "Use cosmocc.zip or cosmocc-4.0.2.zip"
+
 ## Related Projects
 
 - [MiniScript 1.x source code](https://github.com/JoeStrout/miniscript)

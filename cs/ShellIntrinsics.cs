@@ -199,7 +199,16 @@ public static class ShellIntrinsics {
 		Value importPathKey = Value.make_string("MS_IMPORT_PATH");
 		Value existing;
 		if (!envMap.TryGet(importPathKey, out existing) || existing.IsNull()) {
+			// *** BEGIN CS_ONLY ***
 			envMap.MapSet(importPathKey, Value.make_string(kDefaultImportPath));
+			// *** END CS_ONLY ***
+			/*** BEGIN CPP_ONLY ***
+#ifdef __COSMOPOLITAN__
+			envMap.MapSet(importPathKey, Value::make_string(kDefaultImportPath + ":/zip/lib"));
+#else
+			envMap.MapSet(importPathKey, Value::make_string(kDefaultImportPath));
+#endif
+			*** END CPP_ONLY ***/
 		}
 		return envMap;
 	}
@@ -2626,6 +2635,11 @@ public static class ShellIntrinsics {
 			String searchPath;
 			if (!GetEnvMap().TryGet(Value.make_string("MS_IMPORT_PATH"), out pathVal) || pathVal.IsNull()) {
 				searchPath = kDefaultImportPath;	// (shouldn't happen; GetEnvMap seeds it)
+				/*** BEGIN CPP_ONLY
+#ifdef __COSMOPOLITAN__
+				searchPath += ":/zip/lib";
+#endif
+				END CPP_ONLY  ***/
 			} else {
 				searchPath = pathVal.AsCString();
 			}

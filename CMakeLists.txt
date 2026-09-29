@@ -26,17 +26,17 @@ file(GLOB EDITLINE_SOURCES CONFIGURE_DEPENDS
 	${EDITLINE_DIR}/*.c
 )
 
-add_executable(miniscript2
+add_executable(miniscript
 	${MINISCRIPT_SOURCES}
 )
 
 if(COSMOPOLITAN)
 	# enable editline
-	target_sources(miniscript2 PRIVATE ${EDITLINE_SOURCES})
-	target_include_directories(miniscript2 PRIVATE ${EDITLINE_DIR})
-	target_compile_definitions(miniscript2 PRIVATE USE_EDITLINE=1)
+	target_sources(miniscript PRIVATE ${EDITLINE_SOURCES})
+	target_include_directories(miniscript PRIVATE ${EDITLINE_DIR})
+	target_compile_definitions(miniscript PRIVATE USE_EDITLINE=1)
 	# enable additional cosmopolitan features we use
-	target_compile_options(miniscript2 PRIVATE
+	target_compile_options(miniscript PRIVATE
 		-mcosmo
 		-mtiny
 		-Oz
@@ -44,14 +44,14 @@ if(COSMOPOLITAN)
 	# package libraries in ZipFS
 	# InfoZIP needs us to have a file extension (or defaults to adding `.zip`)
 	# cosmopolitan zen = use `.com` extension
-	set_target_properties(miniscript2 PROPERTIES SUFFIX ".com")
-	add_custom_command(TARGET miniscript2 POST_BUILD
-		COMMAND zip -r -9 $<TARGET_FILE:miniscript2> lib -x "lib/sync_from_sysdisk.sh"
+	set_target_properties(miniscript PROPERTIES SUFFIX ".com")
+	add_custom_command(TARGET miniscript POST_BUILD
+		COMMAND zip -r -9 $<TARGET_FILE:miniscript> lib -x "lib/sync_from_sysdisk.sh"
 		WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 	)
 endif()
 
-target_include_directories(miniscript2 PRIVATE
+target_include_directories(miniscript PRIVATE
     ${MS2_CORE_DIR}
     ${CMAKE_SOURCE_DIR}/cpp
     ${MS2_GEN_DIR}

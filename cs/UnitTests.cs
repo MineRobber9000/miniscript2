@@ -1798,7 +1798,13 @@ public static class UnitTests {
 		Boolean ok = true;
 		String source = new String("waiter = function\n\twait 0.01\n\treturn 1\nend function\n");
 		source += "yielder = function\n\tyield\n\treturn 2\nend function\n";
+		/*** BEGIN CPP_ONLY ***
+#ifdef __COSMOPOLITAN__
+		source += "importer = function\n\tenv.MS_IMPORT_PATH = \"/zip/tests/modules\"\n\timport \"waitInModule\"\n\treturn 3\nend function\n";
+#else
+		*** END CPP_ONLY ***/
 		source += "importer = function\n\tenv.MS_IMPORT_PATH = \"tests/modules\"\n\timport \"waitInModule\"\n\treturn 3\nend function\n";
+// CPP: #endif
 		source += "triple = function(x)\n\treturn x * 3\nend function\n";
 		source += "restorePath = function\n\tenv.MS_IMPORT_PATH = savedPath\nend function\n";
 		source += "yieldRef = @yield\n";

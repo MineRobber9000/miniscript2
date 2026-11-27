@@ -415,6 +415,11 @@ public struct App {
 
 	// Run integration tests from a test suite file
 	public static bool RunIntegrationTests(String filePath) {
+		/*** BEGIN CPP_ONLY ***
+#ifdef __COSMOPOLITAN__
+		filePath = "/zip/" + filePath;
+#endif
+		*** END CPP_ONLY ***/
 		List<String> lines = IOHelper.ReadFile(filePath);
 		if (lines.Count == 0) {
 			IOHelper.Print(StringUtils.Format("Could not read test file: {0}", filePath));
@@ -464,6 +469,11 @@ public struct App {
 			if (inExpected) {
 				expectedLines.Add(line);
 			} else {
+				/*** BEGIN CPP_ONLY ***
+#ifdef __COSMOPOLITAN__
+				line = line.Replace("tests/modules", "/zip/tests/modules");
+#endif
+				*** END CPP_ONLY ***/
 				inputLines.Add(line);
 			}
 		}

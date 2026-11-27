@@ -49,6 +49,11 @@ if(COSMOPOLITAN)
 		COMMAND zip -r -9 $<TARGET_FILE:miniscript> lib -x "lib/sync_from_sysdisk.sh"
 		WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 	)
+	# additionally package the test suite
+	add_custom_command(TARGET miniscript POST_BUILD
+		COMMAND zip -r -9 $<TARGET_FILE:miniscript> tests/testSuite.txt tests/modules
+		WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+	)
 endif()
 
 target_include_directories(miniscript PRIVATE
